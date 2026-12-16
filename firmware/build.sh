@@ -27,8 +27,12 @@ esac
 build_target() {
     if [[ "$mode" == native ]]; then
         make -j2 "$kb:$1"
+    elif [[ "$mode" == podman ]]; then
+        # Rootless podman maps host uid to container root; keep-id keeps
+        # this user's uid so the mounted tree stays readable and writable.
+        podman run --rm --userns=keep-id -e HOME=/tmp -v "$work:/qmk_firmware:Z" -w /qmk_firmware ghcr.io/qmk/qmk_cli@sha256:b7d7fa8fb4432b569931de5ad59098cb788f440ed61a62c5126746b71aee0f4a make QMK_USERSPACE= -j2 "$kb:$1"
     else
-        "$mode" run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$work:/qmk_firmware:Z" -w /qmk_firmware ghcr.io/qmk/qmk_cli@sha256:b7d7fa8fb4432b569931de5ad59098cb788f440ed61a62c5126746b71aee0f4a make QMK_USERSPACE= -j2 "$kb:$1"
+        docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$work:/qmk_firmware:Z" -w /qmk_firmware ghcr.io/qmk/qmk_cli@sha256:b7d7fa8fb4432b569931de5ad59098cb788f440ed61a62c5126746b71aee0f4a make QMK_USERSPACE= -j2 "$kb:$1"
     fi
 }
 build_target default
