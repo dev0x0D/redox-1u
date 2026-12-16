@@ -1,0 +1,12 @@
+# Два независимых пакета, в окне разнесены по высоте. Порядок жёстких печатных деталей.
+order: [BaseL, RP2040L, PJL, CarrierL, PlateL, BaseR, RP2040R, PJR, CarrierR, PlateR]
+parts:
+  RP2040L: {method: rigid, insert: "-Z"}
+  RP2040R: {method: rigid, insert: "-Z"}
+  PJL: {method: rigid, insert: "-Z"}
+  PJR: {method: rigid, insert: "-Z"}
+  CarrierL: {method: rigid, insert: "-Z"}
+  PlateL: {method: rigid, insert: "-Z"}
+  BaseR: {method: rigid, insert: "-Z"}
+  CarrierR: {method: rigid, insert: "-Z"}
+  PlateR: {method: rigid, insert: "-Z"}

@@ -1,0 +1,19 @@
+﻿Line / Линия;RP2040 pin / Контакт RP2040;Wire / Цвет провода;Connect to (GP1 local to each board) / Куда припаять (L и R отдельно для GP1)
+R0;GP2;Green / Зелёный;7 banded cathodes / 7 катодов с полосой
+R1;GP3;Green / Зелёный;7 banded cathodes / 7 катодов с полосой
+R2;GP4;Green / Зелёный;7 banded cathodes / 7 катодов с полосой
+R3;GP5;Green / Зелёный;7 banded cathodes / 7 катодов с полосой
+R4;GP6;Green / Зелёный;7 banded cathodes / 7 катодов с полосой
+C0;GP7;Blue / Синий;5 free tabs / 5 свободных лепестков
+C1;GP8;Blue / Синий;5 free tabs / 5 свободных лепестков
+C2;GP9;Blue / Синий;5 free tabs / 5 свободных лепестков
+C3;GP22;Blue / Синий;5 free tabs / 5 свободных лепестков
+C4;GP20;Blue / Синий;5 free tabs / 5 свободных лепестков
+C5;GP23;Blue / Синий;5 free tabs / 5 свободных лепестков
+C6;GP21;Blue / Синий;5 free tabs / 5 свободных лепестков
+DATA;GP0;Yellow / Жёлтый;TRRS Ring 2
++5 V;5V;Red / Красный;TRRS Tip, verify power input / проверить вход питания
+GND;G;Black / Чёрный;TRRS Sleeve
+NC;—;—;TRRS Ring 1 leave open / оставить свободным
+HAND_L;GP1;Red / Красный;3V3 / local to L / только L на этой же плате
+HAND_R;GP1;Black / Чёрный;GND / local to R / только R на этой же плате

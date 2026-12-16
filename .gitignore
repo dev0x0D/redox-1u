@@ -1,0 +1,7 @@
+.datum/
+__pycache__/
+*.pyc
+.venv/
+release/
+hardware/datum/output/
+hardware/datum/views/

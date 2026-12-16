@@ -1,0 +1,108 @@
+# Параметры проекта. У каждого числа — происхождение:
+#   measured — намерено (с source: чем и как), assumed — угадано (с range),
+#   derived — выведено формулой (expr), standard — из стандарта или паспорта,
+#   chosen — решение конструктора (с reason).
+# Правка из окна или операцией `datum set` сохраняет комментарии.
+
+# Угаданное объявляют так — и тогда `datum sweep` покажет, решает ли оно дело:
+# HOLE_D:
+#   value: 3.4
+#   unit: mm
+#   provenance: assumed
+#   range: [3.2, 3.6]
+#   reason: "под винт M3, посадка не проверена на этом принтере"
+#   blocking: true
+CASE_H: {value: 13.6, unit: mm, provenance: chosen, reason: "Сохраняем высоту стоек основания и место для проводов"}
+LAYER_H: {value: 3.5, unit: mm, provenance: chosen, reason: "Общий габарит поля карманов по Redox_TL_R, включая перемычки"}
+TOP_H: {value: 4.0, unit: mm, provenance: measured, source: "Разность пределов по Y у PlateL1u и PlateR1u.STL"}
+HALF_GAP: {value: 6.0, unit: mm, provenance: chosen, reason: "Промежуток по высоте между двумя половинами в просмотре Datum"}
+PCB_W: {value: 17.0, unit: mm, provenance: measured, reason: "Заявлено 17×33, для RP Micro также встречается 17,78 мм", measure_hint: "Штангенциркулем поперёк текстолита", source: "Замер владельца RP2040 Pro Micro USB-C в чате, ширина 17 мм"}
+PCB_L: {value: 33.0, unit: mm, provenance: measured, reason: "Заявлено 17×33 мм", measure_hint: "Длина текстолита без разъёма", source: "Замер владельца RP2040 Pro Micro USB-C в чате, длина 33 мм"}
+FLOOR: {value: 3.0, unit: mm, provenance: chosen, reason: "Основание со сквозными окнами под стяжки"}
+WALL: {value: 2.0, unit: mm, provenance: chosen, reason: "Вслед за бортиком исходного Bottom"}
+FENCE: {value: 3.0, unit: mm, provenance: chosen, reason: "Ширина торцевых упоров и боковых направляющих"}
+FIT: {value: 0.25, unit: mm, provenance: chosen, reason: "Зазор до корпуса компонента с каждой стороны"}
+BOARD_FIT: {value: 0.55, unit: mm, provenance: chosen, reason: "Зазор только у боковых направляющих платы. После тесной пробы 17,70 владелец выбрал просвет 18,10 мм при PCB_W 17 мм."}
+BOARD_X: {value: 25.0, unit: mm, provenance: chosen, reason: "Центр USB-C в 25 мм от внешнего бока, чтобы отойти от стойки винта"}
+JACK_X: {value: 120.5, unit: mm, provenance: chosen, reason: "Центр гнезда на оси круглого окна прежней стенки"}
+LIFT: {value: 3.2, unit: mm, provenance: chosen, reason: "Зазор под пайку у длинных кромок платы"}
+PAD_W: {value: 9.0, unit: mm, provenance: chosen, reason: "Центральная опора под платой, отступ от контактных рядов"}
+TAIL_CLEAR: {value: 5.0, unit: mm, provenance: chosen, reason: "Отступ опоры от заднего упора под ряд пайки поперёк платы напротив USB-C, с запасом на сдвиг к окну. Подбор на TestUSB."}
+PLUG_W: {value: 14.0, unit: mm, provenance: chosen, reason: "Ширина выреза под закрывающий язычок со стороны USB-C"}
+USB_RIB: {value: 0.8, unit: mm, provenance: chosen, reason: "Усиления по сторонам USB-C доводят толщину боковин с 1,2 до 2 мм, со скосами 45°. Проход для штекера между ними 15,6 мм."}
+PLUG_H: {value: 8.0, unit: mm, provenance: chosen, reason: "Предельная высота места под наружный штекер USB-C"}
+TIE_W: {value: 3.2, unit: mm, provenance: chosen, reason: "Окно для стяжки до 2,5 мм"}
+TIE_T: {value: 1.8, unit: mm, provenance: chosen, reason: "Толщина окна под хвост стяжки"}
+TRACK: {value: 1.2, unit: mm, provenance: chosen, reason: "Утопить ленту стяжки снизу"}
+JACK_W: {value: 6.1, unit: mm, provenance: assumed, range: [5.9, 6.6], reason: "PJ-320A по чертежу XKB, на фото нет маркировки", measure_hint: "Ширина прямоугольного корпуса", blocking: true}
+JACK_L: {value: 12.2, unit: mm, provenance: assumed, range: [11.5, 13.5], reason: "PJ-320A без круглого выступа", measure_hint: "От плеча у носика до задней стенки", blocking: true}
+JACK_H: {value: 5.0, unit: mm, provenance: assumed, range: [4.8, 5.5], reason: "По XKB PJ-320A", measure_hint: "Высота пластика без контактов", blocking: true}
+BARREL: {value: 5.0, unit: mm, provenance: assumed, range: [4.8, 5.5], reason: "По XKB PJ-320A", measure_hint: "Диаметр носика", blocking: true}
+JACK_NOSE: {value: 2.0, unit: mm, provenance: assumed, range: [1.5, 2.5], reason: "По XKB PJ-320A", measure_hint: "Длина круглого выступа от передней грани", blocking: true}
+PCB_T: {value: 1.6, unit: mm, provenance: assumed, range: [1.0, 1.8], reason: "По паспорту Mechboards 1,6 мм, проверить при сомнении", measure_hint: "Толщина текстолита у пинов", ref: "https://mechboards.co.uk/products/pro-micro-5v • 1.6 mm PCB"}
+OVERHANG: {value: 1.5, unit: mm, provenance: assumed, range: [0.0, 3.0], reason: "USB-C выступает за край платы", measure_hint: "От переднего края текстолита до торца USB-C", blocking: true}
+PILOT:
+  value: 4.0
+  unit: mm
+  provenance: assumed
+  range: [3.8, 4.1]
+  reason: "Термовставка Ø4,2, аналог 3DPrinterGear рекомендует 4,0"
+  measure_hint: "Вплавить втулки в TestM3 и сравнить посадку"
+  blocking: true
+FASTENER: {value: 3.3, unit: mm, provenance: chosen, reason: "Проход M3 с зазором"}
+BOSS: {value: 10.6, unit: mm, provenance: chosen, reason: "Стенка вокруг накатки 3,2 мм"}
+PILOT_DEPTH: {value: 9.0, unit: mm, provenance: chosen, reason: "8 мм на втулку плюс 1 мм на вытесненный пластик"}
+GRID_T: {value: 2.4, unit: mm, provenance: chosen, reason: "Нижняя решётка подпирает корпуса сокетов"}
+SOCKET_H: {value: 1.85, unit: mm, provenance: assumed, range: [1.7, 2.3], reason: "Толщина под плоскостью платы требует проверки на Kailh MX", measure_hint: "От плоскости прилегания до низа корпуса без штырей", blocking: true}
+PLAY: {value: 0.05, unit: mm, provenance: chosen, reason: "Номинальный осевой зазор, подобрать на пробнике"}
+CONTACT_D: {value: 3.2, unit: mm, provenance: chosen, reason: "Бобышка 2,9 мм по Kailh CPG151101S11 и 0,3 под печать"}
+STEM: {value: 4.2, unit: mm, provenance: chosen, reason: "Отверстие направляющей MX Ø4 с припуском"}
+PEG: {value: 1.9, unit: mm, provenance: chosen, reason: "Боковые ножки для 5-pin, Ø1,7 с припуском"}
+RELIEF: {value: 14.6, unit: mm, provenance: chosen, reason: "Углубление под MX в верхнем миллиметре держателя"}
+SOLDER_W: {value: 5.8, unit: mm, provenance: chosen, reason: "Ширина окна для пайки каждого контакта"}
+SOLDER_L: {value: 5.4, unit: mm, provenance: chosen, reason: "Длина окна для пайки"}
+SUPPORT_D: {value: 4.0, unit: mm, provenance: chosen, reason: "Местная опора решётки между рядами"}
+PITCH: {value: 2.54, unit: mm, provenance: standard, ref: "KiCad SW_Cherry_MX_1.00u_PCB.kicad_mod, ревизия 2018, координаты контактов"}
+MX_GAP: {value: 5.0, unit: mm, provenance: standard, ref: "Cherry MX drawing, plate top to PCB, см. NOTES.md"}
+TAB_X: {value: 2.55, unit: mm, provenance: standard, ref: "Kailh CPG151101S11 PCB layout, ось выступа до площадки"}
+HEAD_Z: {value: 0.2, unit: mm, provenance: chosen, reason: "Запас по высоте у торцевых упоров платы"}
+JACK_TIE: {value: 2.4, unit: mm, provenance: chosen, reason: "Лента 1,8–2 мм между контактами PJ"}
+JACK_BAND: {value: 6.2, unit: mm, provenance: assumed, range: [4.0, 9.0], reason: "Место ленты на гнезде", measure_hint: "От переднего плеча до свободной полосы между выводами", blocking: true}
+JACK_LIFT: {value: 1.2, unit: mm, provenance: chosen, reason: "Опора под гнездом для нижнего края отверстия"}
+SCREW_LEN: {value: 14.0, unit: mm, provenance: chosen, reason: "М3 с полукруглой головкой, длина под новый пакет"}
+BOARD_BAND: {value: 23.0, unit: mm, provenance: assumed, range: [10.0, 30.0], reason: "Лента поперёк контроллера", measure_hint: "От передней кромки до свободной полосы без кнопок и проводов", blocking: true}
+STOP_L: {value: 4.5, unit: mm, provenance: chosen, reason: "Длина короткой боковой направляющей"}
+CABLE_D: {value: 11.0, unit: mm, provenance: chosen, reason: "Ширина выреза под закрывающий язычок со стороны TRRS"}
+PORT_W: {value: 9.2, unit: mm, provenance: assumed, range: [8.8, 10.0], reason: "Габарит USB-C с запасом", measure_hint: "Ширина металлической обоймы", blocking: true}
+PORT_H: {value: 3.4, unit: mm, provenance: assumed, range: [3.0, 4.0], reason: "Полная высота корпуса USB-C mid-mount", measure_hint: "Высота металлической обоймы целиком", blocking: true}
+PORT_L: {value: 7.5, unit: mm, provenance: assumed, range: [6.0, 10.0], reason: "Длина обоймы", measure_hint: "Длина USB-C от переднего края до спинки", blocking: true}
+HEAD_SEAT: {value: 2.0, unit: mm, provenance: measured, source: "Глубина Ø6 до перехода на 3,2 мм в Plate1u"}
+HEAD_D: {value: 6.0, unit: mm, provenance: measured, source: "Зенковка исходных PlateL1u и PlateR1u"}
+CLIP_H: {value: 1.5, unit: mm, provenance: measured, source: "Уступ фиксатора MX по сечениям Plate1u"}
+EDGE: {value: 0.4, unit: mm, provenance: chosen, reason: "Малая верхняя фаска вместо исходного широкого скоса возле винтов"}
+TEST_PITCH: {value: 19.05, unit: mm, provenance: measured, source: "Шаг прямого ряда Plate1u для обрезки образца"}
+TEST_MARGIN: {value: 3.0, unit: mm, provenance: chosen, reason: "Свободный край пробника креплений"}
+TEST_ROW: {value: 92.0, unit: mm, provenance: chosen, reason: "Смещение пробников для просмотра за основной сборкой"}
+TEST_STEP: {value: 44.0, unit: mm, provenance: chosen, reason: "Шаг пробников в ряду"}
+RIM: {value: 1.7, unit: mm, provenance: chosen, reason: "Минимальный пояс вокруг цековок после верхней фаски"}
+PORT_DROP: {value: 0.9, unit: mm, provenance: assumed, range: [0.3, 1.6], reason: "USB-C mid-mount, по центру толщины платы", measure_hint: "Выступ нижней части обоймы от нижней плоскости платы", blocking: true}
+PLUG_GAP: {value: 3.6, unit: mm, provenance: chosen, reason: "От оси разъёма вниз под рукоять кабеля USB-C высотой до 7 мм"}
+INSERT_OD: {value: 4.2, unit: mm, provenance: standard, ref: "Втулка M3 из задания, накатка Ø4,2. Аналог 3DPrinterGear M3*8*4.2"}
+INSERT_L: {value: 8.0, unit: mm, provenance: standard, ref: "Пользователь указал M3×8×4,2"}
+LEAD: {value: 0.3, unit: mm, provenance: chosen, reason: "Заходная фаска 45 градусов под накатку"}
+DIA_STEP: {value: 0.1, unit: mm, provenance: chosen, reason: "Шаг диаметра пробника втулок"}
+BRIDGE: {value: 0.8, unit: mm, provenance: measured, source: "Redox_TL_R верхняя опорная полка по Z от 0 до 0,8"}
+SOCKET_STRAP: {expr: "LAYER_H - BRIDGE - SOCKET_H - PLAY", unit: mm, provenance: derived}
+PCB_REF: {value: 1.6, unit: mm, provenance: standard, ref: "Kailh PG151101S11, recommended PCB, стр. 8"}
+RISER: {expr: "MX_GAP + PCB_REF - TOP_H - BRIDGE", unit: mm, provenance: derived}
+REF_X: {value: 92.9905, unit: mm, provenance: measured, source: "Центр прямой ячейки 3831034 по середине боковин относительно xmin"}
+REF_Y: {value: 31.973, unit: mm, provenance: measured, source: "Центр ячейки по границам окна MX относительно ymin"}
+PORT_CLEAR: {value: 0.2, unit: mm, provenance: chosen, reason: "Монтажный зазор до металлических поверхностей разъёмов на сторону"}
+FACE_REVEAL: {value: 0.1, unit: mm, provenance: chosen, reason: "Номинальный выступ разъёма над наружной стенкой для упора штекера"}
+USB_RADIUS: {value: 1.4, unit: mm, provenance: assumed, range: [1.1, 1.7], reason: "Боковое скругление обоймы USB-C", measure_hint: "Сверить очертание с пробником"}
+PORT_SEAM: {value: 0.2, unit: mm, provenance: chosen, reason: "Зазор между язычком держателя и пазом в стенке"}
+POCKET_FIT: {value: 0.08, unit: mm, provenance: assumed, range: [0.0, 0.2], reason: "Припуск на гранях гнезда Kailh из STL", measure_hint: "На TestCarrier контакт входит без перекоса, сокет не болтается", blocking: true}
+BLEND: {value: 6.0, unit: mm, provenance: chosen, reason: "Плавное сопряжение наружных поверхностей усилений с контуром"}
+SOLDER_DEPTH: {value: 2.5, unit: mm, provenance: chosen, reason: "Свободное пространство под каждый ряд контактов при прямой пайке без гребёнки"}
+SOLDER_ROW: {value: 3.0, unit: mm, provenance: chosen, reason: "Полоса на каждый ряд пайки вдоль длинной кромки платы"}
+JACK_WIRE: {value: 3.8, unit: mm, provenance: chosen, reason: "Свободная высота над корпусом гнезда под укороченные выводы и припой"}

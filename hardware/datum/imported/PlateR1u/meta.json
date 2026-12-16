@@ -1,0 +1,58 @@
+{
+  "name": "PlateR1u",
+  "source": "PlateR1u.STL",
+  "digest": "2a90338bb2b551a2f869bcb1ea733b5592c84a8feed44057bd02222c98679435",
+  "imported": "2026-12-12T07:39:15+00:00",
+  "repair_level": "auto",
+  "steps": [],
+  "before": {
+    "triangles": 7570,
+    "vertices": 3703,
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_mm3": 39079.28,
+    "area_mm2": 32238.861,
+    "extents_mm": [
+      171.053,
+      4.0,
+      126.853
+    ],
+    "components": 1,
+    "bodies": 1,
+    "sealed_voids": 0,
+    "degenerate_faces": 0,
+    "duplicate_faces": 0,
+    "unreferenced_vertices": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "units_suspect": false,
+    "manifold_status": "NoError",
+    "healthy": true,
+    "problems": []
+  },
+  "after": {
+    "triangles": 7570,
+    "vertices": 3703,
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_mm3": 39079.28,
+    "area_mm2": 32238.861,
+    "extents_mm": [
+      171.053,
+      4.0,
+      126.853
+    ],
+    "components": 1,
+    "bodies": 1,
+    "sealed_voids": 0,
+    "degenerate_faces": 0,
+    "duplicate_faces": 0,
+    "unreferenced_vertices": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "units_suspect": false,
+    "manifold_status": "NoError",
+    "healthy": true,
+    "problems": []
+  }
+}

@@ -1,0 +1,13 @@
+Qty;Part;Деталь;Specification;Спецификация
+2;RP2040 Pro Micro USB-C;RP2040 Pro Micro USB-C;2 × 13 holes, match p. 3 and 5V circuit;2 × 13 отверстий, сверьте стр. 3 и схему 5V
+70;Hot-swap sockets;Сокеты;Kailh MX CPG151101S11;Kailh MX CPG151101S11
+70;Switches;Свитчи;MX;MX
+70;Diodes;Диоды;1N4148 axial;1N4148 аксиальные
+70;Keycaps;Кейкапы;56 × 1u + 8 × 1.25u + 6 × 1.5u;56 × 1u + 8 × 1,25u + 6 × 1,5u
+2;TRRS jacks;Гнёзда TRRS;3.5 mm PJ, check fit and continuity;3,5 мм PJ, проверьте посадку и прозвоните контакты
+1;TRRS cable;Кабель TRRS;Straight, four contacts;Прямой, 4 контакта
+1;USB-C cable;Кабель USB-C;Data + power;Данные и питание
+14;Brass heat-set inserts;Латунные термовставки;M3 Ø4.2 × 8 mm;M3 Ø4,2 × 8 мм
+14;Button head screws;Винты;M3 × 14 ISO 7380-1;M3 × 14 ISO 7380-1
+4;Cable ties;Стяжки;2 up to 2.5 mm + 2 at 1.8–2 mm;2 до 2,5 мм + 2 по 1,8–2 мм
+6;PLA prints;Детали из PLA;Base, Carrier, Plate × L/R;Base, Carrier, Plate × L/R

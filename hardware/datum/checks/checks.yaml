@@ -1,0 +1,65 @@
+# Проверки из каталога (`datum checks` — весь каталог с допущениями).
+# Ссылки: "@деталь", "${params.ИМЯ}", "${expr: формула}" — в кавычках.
+- id: PlateL.workshop
+  use: min_wall
+  args: {part: "@PlateL", wall: 1.6, samples: 16}
+- id: PlateR.workshop
+  use: min_wall
+  args: {part: "@PlateR", wall: 1.6, samples: 16}
+- id: BaseL.workshop
+  use: min_wall
+  args: {part: "@BaseL", wall: 1.6, samples: 16}
+- id: BaseR.workshop
+  use: min_wall
+  args: {part: "@BaseR", wall: 1.6, samples: 16}
+- id: CarrierL.workshop
+  use: min_wall
+  args: {part: "@CarrierL", wall: 1.6, samples: 16}
+- id: CarrierR.workshop
+  use: min_wall
+  args: {part: "@CarrierR", wall: 1.6, samples: 16}
+- id: RP2040L.stops
+  use: escape
+  args: {part: "@RP2040L", holder: "@BaseL", dirs: ["+X", "-X", "+Y", "-Y"], gap: "${params.FIT}", hold_vol: 1.0}
+- id: RP2040L.roof
+  use: no_intersection
+  args: {a: "@RP2040L", b: "@CarrierL"}
+- id: PJL.stops
+  use: escape
+  args: {part: "@PJL", holder: "@BaseL", dirs: ["+X", "-X", "+Y", "-Y"], gap: "${params.FIT}", hold_vol: 1.0}
+- id: PJL.roof
+  use: no_intersection
+  args: {a: "@PJL", b: "@CarrierL"}
+- id: RP2040R.stops
+  use: escape
+  args: {part: "@RP2040R", holder: "@BaseR", dirs: ["+X", "-X", "+Y", "-Y"], gap: "${params.FIT}", hold_vol: 1.0}
+- id: RP2040R.roof
+  use: no_intersection
+  args: {a: "@RP2040R", b: "@CarrierR"}
+- id: PJR.stops
+  use: escape
+  args: {part: "@PJR", holder: "@BaseR", dirs: ["+X", "-X", "+Y", "-Y"], gap: "${params.FIT}", hold_vol: 1.0}
+- id: PJR.roof
+  use: no_intersection
+  args: {a: "@PJR", b: "@CarrierR"}
+- id: TestUSB.workshop
+  use: min_wall
+  args: {part: "@TestUSB", wall: 1.6, samples: 16}
+- id: TestTRRS.workshop
+  use: min_wall
+  args: {part: "@TestTRRS", wall: 1.6, samples: 16}
+- id: TestPlate.workshop
+  use: min_wall
+  args: {part: "@TestPlate", wall: 1.6, samples: 16}
+- id: TestCarrier.workshop
+  use: min_wall
+  args: {part: "@TestCarrier", wall: 1.6, samples: 16}
+- id: TestM3.workshop
+  use: min_wall
+  args: {part: "@TestM3", wall: 1.6, samples: 16}
+- id: TestUSBTop.workshop
+  use: min_wall
+  args: {part: "@TestUSBTop", wall: 1.6, samples: 16}
+- id: TestTRRSTop.workshop
+  use: min_wall
+  args: {part: "@TestTRRSTop", wall: 1.6, samples: 16}
