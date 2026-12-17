@@ -48,7 +48,7 @@ C0 starts at the outer edge of each half. GP0 uses half-duplex PIO. Leave GP26�
 
 ## Vial
 
-Use [Vial](https://vial.rocks/) to remap four layers. Hold the outer top keys (grave and minus) to unlock. Two spaces, dedicated arrows, Nav + H/J/K/L for arrows, Fn + Esc for thumb Ctrl/Command. Keycap legends in the photos are decorative. Follow the maps for assignments. The OS selects language.
+Use [Vial](https://vial.rocks/) to remap four layers. Hold the outer top keys (grave and minus) to unlock. In the current UF2, hold L46 for Fn or tap R43 to toggle it. Fn + H/J/K/L sends arrows. Tap L41 to toggle mouse controls. Keycap legends in the photos are decorative. Follow the maps for assignments. The OS selects language.
 
 [Firmware guide](firmware/README.md) · [Development](CONTRIBUTING.md) · [Changes](CHANGELOG.md) · [Licences](LICENSE.md)
 

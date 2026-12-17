@@ -3,6 +3,7 @@
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 python3 "$here/check.py"
+python3 "$here/host_test.py"
 revision=b6c8ff0defd4653b312b2de81d193cec68860e96
 kb=handwired/redox1u22
 work="$(mktemp -d "${TMPDIR:-/tmp}/redox-vial.XXXXXXXX")"

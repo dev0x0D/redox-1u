@@ -83,16 +83,7 @@ def make():
     dump(kb/'keyboard.json',board)
     dump(vi/'vial.json',{'name':board['keyboard_name'],'vendorId':board['usb']['vid'],'productId':board['usb']['pid'],'lighting':'none','matrix':{'rows':10,'cols':7},'layouts':{'keymap':kle}})
     (kb/'rules.mk').write_text('SERIAL_DRIVER = vendor\n')
-    (kb/'redox1u22.c').write_text('''// SPDX-License-Identifier: GPL-2.0-or-later
-#include "quantum.h"
-
-// Keep the onboard LED lit on both halves, independent of USB role and lock keys.
-void keyboard_pre_init_kb(void) {
-    gpio_set_pin_output(POWER_LED_PIN);
-    gpio_write_pin_high(POWER_LED_PIN);
-    keyboard_pre_init_user();
-}
-''')
+    # Leave redox1u22.c and keymaps/vial/{keymap.c,rules.mk} to their maintainers.
     (kb/'config.h').write_text(f'''// SPDX-License-Identifier: GPL-2.0-or-later
 #pragma once
 // Hardware handedness, independent of which USB port is in use.
@@ -108,7 +99,6 @@ void keyboard_pre_init_kb(void) {
 #define VIAL_UNLOCK_COMBO_ROWS {0, 5}
 #define VIAL_UNLOCK_COMBO_COLS {0, 0}
 ''')
-    (vi/'rules.mk').write_text('VIA_ENABLE = yes\nVIAL_ENABLE = yes\n')
     text='''// SPDX-License-Identifier: GPL-2.0-or-later
 #include QMK_KEYBOARD_H
 
@@ -122,7 +112,6 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
             cursor+=len(line)
         text+=f'    [{n}] = LAYOUT(\n'+',\n'.join(lines)+'\n    ),\n'
     text+='};\n'
-    (vi/'keymap.c').write_text(text)
     default=kb/'keymaps/default';default.mkdir(exist_ok=True)
     (default/'keymap.c').write_text(text)
     with (D.parent/'hardware/wiring/wiring.csv').open('w',encoding='utf-8-sig',newline='') as f:

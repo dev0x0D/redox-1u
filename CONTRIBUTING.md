@@ -6,7 +6,9 @@ Open an issue with measurements, part numbers and photos. Indicate the revision,
 
 ## Checks / Проверки
 
-Run from the root with Python 3, a C compiler and qpdf. Edit tools/design.py before regenerating keyboard and wiring data. / Из корня проекта с Python 3, компилятором C и qpdf. Меняйте генератор до обновления прошивки и таблиц.
+Run from the root with Python 3, a C compiler and qpdf. Edit `tools/design.py` for geometry, wiring and the default layout. Keep the board hooks and Vial keymap in their C files. When the Vial layout changes, update `firmware/vial-keycodes.json` (4 layers of 70 keycodes in matrix order) and rebuild the UF2.
+
+Запускайте проверки из корня проекта с Python 3, компилятором C и qpdf. Геометрию, соединения и раскладку по умолчанию меняйте в `tools/design.py`, обработчики платы и раскладку Vial — в файлах C. При изменении раскладки Vial обновите `firmware/vial-keycodes.json` (4 слоя по 70 кодов в порядке матрицы) и пересоберите UF2.
 
 ```bash
 python3 tools/design.py

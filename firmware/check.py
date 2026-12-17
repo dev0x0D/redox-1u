@@ -31,8 +31,10 @@ for file in kb.rglob("*"):
     if file.suffix in (".h",".c",".json",".mk"):
         assert not re.search(r"\bGP2[6789]\b",file.read_text()),file
 assert len(net)==70
-source=(vi/'keymap.c').read_text()
-assert source==(kb/'keymaps/default/keymap.c').read_text()
+# wiring.csv documents the default layout. host_test.py checks the Vial layout separately.
+source=(kb/'keymaps/default/keymap.c').read_text()
+assert (vi/'keymap.c').is_file()
+assert re.search(r'^MOUSEKEY_ENABLE\s*=\s*yes\s*$', (vi/'rules.mk').read_text(), re.M)
 for layer,name in enumerate(('Base','Fn','Nav','Mac')):
     seq=source.split(f'[{layer}] = LAYOUT(')[1].split('\n    ),')[0]
     keys=[key.strip() for key in seq.split(',')]
@@ -69,18 +71,28 @@ assert leads[16:]==[['HAND_L','GP1','Red / Красный','3V3 / local to L / �
 assert net[8]['Base']=='KC_Q' and net[43]['Base']=='KC_P'
 assert 'VIAL_UNLOCK_COMBO_ROWS {0, 5}' in (vi/'config.h').read_text()
 assert 'VIAL_UNLOCK_COMBO_COLS {0, 0}' in (vi/'config.h').read_text()
-print("OK: 70 keys, 15 distinct GPIOs per side, GP17 LED, GP1 L=3V3/R=GND, 4 layers, GUI, unlock and wiring agree.")
+print("OK: 70 keys, 15 distinct GPIOs per side, GP17 LED, GP1 L=3V3/R=GND, 4 default layers, GUI, unlock and wiring agree.")
 if len(sys.argv)>1:
     data=Path(sys.argv[1]).read_bytes()
     assert data and len(data)%512==0
-    addrs=set()
+    blocks={}
     for i in range(len(data)//512):
         a,b,flags,addr,n,seq,total,family=struct.unpack_from('<8I',data,512*i)
         assert (a,b)==(0x0A324655,0x9E5D5157)
         assert struct.unpack_from('<I',data,512*i+508)[0]==0x0AB16F30
         assert seq==i and total==len(data)//512 and 0<n<=476
         assert flags&0x2000 and family==0xE48BFF56
-        assert addr not in addrs and 0x10000000<=addr<0x11000000
-        addrs.add(addr)
-    assert min(addrs)==0x10000000
-    print("OK: RP2040 UF2 container,",len(addrs),"blocks")
+        assert addr not in blocks and 0x10000000<=addr<addr+n<=0x11000000
+        blocks[addr]=data[512*i+32:512*i+32+n]
+
+    # Reassemble the flash image by target address, excluding UF2 headers and padding.
+    # This RP2040 build stores keymaps[4][10][7] as contiguous little-endian uint16_t.
+    image=bytearray()
+    for addr, payload in sorted(blocks.items()):
+        assert addr==0x10000000+len(image), "Unexpected gap or overlap in the RP2040 image"
+        image.extend(payload)
+    vial=json.loads((root/'vial-keycodes.json').read_text())
+    assert len(vial)==4 and all(len(layer)==70 for layer in vial)
+    expected=b''.join(struct.pack('<70H', *layer) for layer in vial)
+    assert expected in image, "UF2 does not contain the expected Vial keymap. Rebuild firmware/dist."
+    print("OK: RP2040 UF2 container,",len(blocks),"blocks, all 280 Vial assignments found")

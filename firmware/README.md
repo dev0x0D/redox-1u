@@ -13,13 +13,13 @@ From the firmware directory verify [the shared UF2](dist/Redox-1u-22-Vial.uf2) w
 
 ## Layout
 
-The OS selects language. L44/R44 are spaces. Left thumb cluster has Home/End above Ctrl/Nav, right has PgUp/PgDn above Backspace/Enter. Dedicated arrows work on Base. Hold L43 (Fn) for function keys and audio, Fn + Backspace for Delete, L46 (Nav) + H/J/K/L for arrows. Fn + Esc switches thumb Ctrl (L45) to Command until toggled again or power is removed. L41 (Super) also works as Command.
+The current UF2 uses the [Vial keymap](keyboards/handwired/redox1u22/keymaps/vial/keymap.c). Hold L46 for Fn or tap R43 to toggle it. Fn + H/J/K/L sends arrows and Fn + Backspace sends Delete. Tap L41 to toggle the mouse layer, where H/J/K/L moves the pointer and R46/R45 click the left and right buttons. Layer 3 is transparent. The OS selects language.
 
-Preview geometry in Vial Desktop via File → Load dummy JSON → [vial.json](keyboards/handwired/redox1u22/keymaps/vial/vial.json). [Wiring CSV](../hardware/wiring/wiring.csv) lists 70 positions, four layers and Vial addresses. Semicolon separator, top view, origin at each plate's upper left, Y down, positive angles counterclockwise.
+Preview geometry in Vial Desktop via File → Load dummy JSON → [vial.json](keyboards/handwired/redox1u22/keymaps/vial/vial.json). [Wiring CSV](../hardware/wiring/wiring.csv) lists 70 positions, the four layers of the separate `default` keymap and Vial addresses. Semicolon separator, top view, origin at each plate's upper left, Y down, positive angles counterclockwise.
 
 ## Build and test
 
-On Linux use Bash, Git, Python 3, sha256sum and Docker or Podman as a regular user. Allow downloads from GitHub and ghcr.io. Run from this directory.
+On Linux use Bash, Git, Python 3, a host C compiler, sha256sum and Docker or Podman as a regular user. Allow downloads from GitHub and ghcr.io. Run from this directory.
 
 ```bash
 python3 check.py
@@ -28,7 +28,7 @@ bash build.sh docker
 python3 check.py dist/Redox-1u-22-Vial.uf2
 ```
 
-The host C compiler checks all 280 assignments. The Python check covers pinout, Vial geometry, wiring and optionally RP2040 UF2 structure. Electrical and USB tests require hardware. The build compiles default and vial, replaces the UF2 and checksum in dist, and leaves devices untouched. Discard stale output after errors. Choose podman or native instead of docker for Podman or a configured ARM QMK environment. Alternatively fork the whole project, enable Actions → Redox checks → Run workflow and download Redox-1u-22-Vial.
+The host test checks 280 positions per keymap, using the wiring CSV for `default` and the [reference keycodes](vial-keycodes.json) for `vial`. The Python check covers pinout, Vial geometry and wiring. Given a UF2, it also verifies the RP2040 container and the embedded Vial assignments. Electrical and USB tests require hardware. The build compiles default and vial, replaces the UF2 and checksum in dist, and leaves devices untouched. Discard stale output after errors. Choose podman or native instead of docker for Podman or a configured ARM QMK environment. Alternatively fork the whole project, enable Actions → Redox checks → Run workflow and download Redox-1u-22-Vial.
 
 For an existing Vial-QMK checkout at `b6c8ff0defd4653b312b2de81d193cec68860e96`, copy keyboards/handwired/redox1u22 to the same location and run `make git-submodule`, `make handwired/redox1u22:default`, then `make handwired/redox1u22:vial`. Flash handwired_redox1u22_vial.uf2. No CONVERT_TO flag is needed.
 
